@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoStrike - Red Team Platform</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- Sticky Top Bar -->
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <h1>GoStrike</h1>
+            <span class="status-indicator" id="status">Online</span>
+        </div>
+        <div class="top-bar-right">
+            <button class="btn" id="settings-btn">⚙️ Settings</button>
+            <button class="btn" id="help-btn">❓ Help</button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Projects</h2>
+                <button class="btn btn-primary" id="new-project-btn">+ New Project</button>
+            </div>
+            <div class="project-list" id="project-list">
+                <!-- Projects will be dynamically loaded here -->
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Events</h3>
+                <div class="event-list" id="event-list">
+                    <!-- Events will be dynamically loaded here -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-tab="assets">📊 Asset Graph</button>
+                <button class="tab-btn" data-tab="logs">📋 Logs & Results</button>
+                <button class="tab-btn" data-tab="files">📁 Files & Resources</button>
+                <button class="tab-btn" data-tab="tools">🔧 Tools</button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+                <!-- Asset Graph Tab -->
+                <div class="tab-pane active" id="assets-tab">
+                    <div class="tab-toolbar">
+                        <h2>Asset Flowchart & Node Graph</h2>
+                        <button class="btn" id="add-asset-btn">+ Add Asset</button>
+                    </div>
+                    <div class="asset-graph-container">
+                        <svg id="asset-graph" width="100%" height="600">
+                            <!-- Asset graph will be rendered here -->
+                        </svg>
+                        <div class="asset-list" id="asset-list">
+                            <!-- Asset list will be shown here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logs & Results Tab -->
+                <div class="tab-pane" id="logs-tab">
+                    <div class="tab-toolbar">
+                        <h2>Logs & Scan Results</h2>
+                        <button class="btn" id="clear-logs-btn">Clear</button>
+                        <button class="btn" id="export-logs-btn">Export</button>
+                    </div>
+                    <div class="logs-container">
+                        <div class="log-filters">
+                            <select id="log-filter">
+                                <option value="all">All Events</option>
+                                <option value="nmap">Nmap</option>
+                                <option value="gobuster">Gobuster</option>
+                                <option value="nikto">Nikto</option>
+                            </select>
+                        </div>
+                        <div class="log-entries" id="log-entries">
+                            <!-- Log entries will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Files & Resources Tab -->
+                <div class="tab-pane" id="files-tab">
+                    <div class="tab-toolbar">
+                        <h2>Files & Resources</h2>
+                        <button class="btn" id="upload-file-btn">📤 Upload</button>
+                    </div>
+                    <div class="files-container">
+                        <div class="file-tree">
+                            <ul id="file-tree">
+                                <li>📁 reports/</li>
+                                <li>📁 wordlists/</li>
+                                <li>📁 scripts/</li>
+                                <li>📁 screenshots/</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools Tab -->
+                <div class="tab-pane" id="tools-tab">
+                    <div class="tab-toolbar">
+                        <h2>Security Tools</h2>
+                    </div>
+                    <div class="tools-container">
+                        <div class="tool-grid">
+                            <div class="tool-card" data-tool="nmap">
+                                <h3>🔍 Nmap</h3>
+                                <p>Network scanner</p>
+                                <button class="btn btn-primary run-tool">Run</button>
+                            </div>
+                            <div class="tool-card" data-tool="gobuster">
+                                <h3>📂 Gobuster</h3>
+                                <p>Directory/file brute forcer</p>
+                                <button class="btn btn-primary run-tool">Run</button>
+                            </div>
+                            <div class="tool-card" data-tool="nikto">
+                                <h3>🌐 Nikto</h3>
+                                <p>Web server scanner</p>
+                                <button class="btn btn-primary run-tool">Run</button>
+                            </div>
+                            <div class="tool-card" data-tool="ping">
+                                <h3>📡 Ping</h3>
+                                <p>Network connectivity test</p>
+                                <button class="btn btn-primary run-tool">Run</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for New Project -->
+    <div class="modal" id="new-project-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Project</h2>
+                <button class="close-btn" id="close-project-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="new-project-form">
+                    <div class="form-group">
+                        <label for="project-name">Project Name</label>
+                        <input type="text" id="project-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="project-description">Description</label>
+                        <textarea id="project-description" rows="3"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Create</button>
+                        <button type="button" class="btn" id="cancel-project-btn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Tool Execution -->
+    <div class="modal" id="tool-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="tool-modal-title">Run Tool</h2>
+                <button class="close-btn" id="close-tool-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="tool-form">
+                    <div class="form-group">
+                        <label for="tool-target">Target</label>
+                        <input type="text" id="tool-target" placeholder="e.g., 192.168.1.1 or example.com" required>
+                    </div>
+                    <div class="form-group" id="tool-args">
+                        <!-- Tool-specific arguments will be added here -->
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Execute</button>
+                        <button type="button" class="btn" id="cancel-tool-btn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
